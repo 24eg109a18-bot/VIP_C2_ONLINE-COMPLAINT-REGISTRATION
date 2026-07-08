@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1b2a4a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Folder-style card used across the app for complaint entries */
+  .folder-card {
+    @apply relative bg-paper-card border border-paper-line rounded-sm shadow-folder;
+  }
+
+  .folder-tab {
+    @apply absolute -top-3 left-5 px-3 py-0.5 bg-ink text-paper text-[11px] tracking-widest uppercase font-mono rounded-sm;
+  }
+
+  /* Ink-stamp badge, used for complaint status */
+  .stamp {
+    @apply inline-flex items-center gap-1.5 border-2 rounded-sm px-2.5 py-0.5 font-mono text-[11px] tracking-widest uppercase font-semibold -rotate-2 select-none;
+  }
+
+  .ticket-id {
+    @apply font-mono text-xs tracking-wide text-ink-soft;
+  }
+
+  .ledger-surface {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 35px,
+      #d9dee7 36px
+    );
+  }
+}
